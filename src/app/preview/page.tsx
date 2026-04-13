@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { useTheme } from "@/hooks/useTheme";
 import Button from "@/components/ui/Button/Button";
 import Avatar from "@/components/ui/Avatar/Avatar";
 import Card from "@/components/ui/Card/Card";
@@ -8,6 +9,7 @@ import Modal from "@/components/ui/Modal/Modal";
 import { Star, Rocket, Gem, Target, Zap, Check, AlertTriangle, Flame, Home, Settings, ThumbsUp, Bell, Trash2, FileText, Camera, Paperclip, BarChart3, Link2, Circle } from "lucide-react";
 
 export default function Preview() {
+  const { setTheme } = useTheme();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalVariant, setModalVariant] = useState<'primary' | 'secondary' | 'success' | 'danger' | 'warning'>('primary');
   const [modalSize, setModalSize] = useState<'sm' | 'md' | 'lg'>('md');
@@ -60,6 +62,14 @@ export default function Preview() {
         <Button variant="danger" onClick={() => console.log('Danger clicked')}>
           Danger Button
         </Button>
+
+        <Button variant="black" onClick={() => console.log('Black clicked')}>
+          Black Button
+        </Button>
+
+        <Button variant="white" onClick={() => console.log('White clicked')}>
+          White Button
+        </Button>
       </div>
 
       <h3 style={{ fontSize: '1.5rem', marginBottom: '1rem' }}>Disabled States</h3>
@@ -86,6 +96,14 @@ export default function Preview() {
         <Button variant="danger" disabled>
           Danger Disabled
         </Button>
+
+        <Button variant="black" disabled>
+          Black Disabled
+        </Button>
+
+        <Button variant="white" disabled>
+          White Disabled
+        </Button>
       </div>
 
       <h3 style={{ fontSize: '1.5rem', marginBottom: '1rem' }}>Practical Examples</h3>
@@ -111,6 +129,14 @@ export default function Preview() {
         
         <Button variant="danger" onClick={() => confirm('This action cannot be undone. Continue?')}>
           Delete Account
+        </Button>
+
+        <Button variant="black" onClick={() => setTheme('dark')}>
+          Dark Mode Action
+        </Button>
+
+        <Button variant="white" onClick={() => setTheme('light')}>
+          Light Mode Action
         </Button>
       </div>
       </section>

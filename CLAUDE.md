@@ -50,6 +50,43 @@ Components in `src/components/ui/` follow a co-located pattern: each component l
 - Setup file `src/test/setup.ts` imports `@testing-library/jest-dom` matchers
 - Custom type definitions in `src/test/vitest.d.ts`
 
+## Project Structure
+
+```
+src/
+├── app/                          # Next.js App Router pages
+│   ├── layout.tsx                # Root layout with navbar and theme provider
+│   ├── page.tsx                  # Homepage
+│   ├── globals.css               # CSS variables, Tailwind config, base styles
+│   ├── about/
+│   │   └── page.tsx              # About page
+│   ├── blog/
+│   │   ├── page.tsx              # Blog listing page
+│   │   └── [slug]/
+│   │       ├── page.tsx          # Individual blog post page
+│   │       └── BlogPost.module.css
+│   └── preview/
+│       └── page.tsx              # UI component preview/sandbox page
+├── components/
+│   ├── BlogSidebar.tsx           # Sidebar with recent posts and categories
+│   ├── DarkModeToggle.tsx        # Button that calls useTheme to toggle dark mode
+│   └── ui/                       # Reusable UI primitives (co-located with tests)
+│       ├── Avatar/               # User avatar with image or initials fallback
+│       ├── Button/               # Button with size and variant props
+│       ├── Card/                 # Card container component
+│       ├── Icon/                 # Wrapper around lucide-react icons
+│       └── Modal/                # Accessible modal dialog
+├── hooks/
+│   └── useTheme.ts               # Dark/light mode toggle; persists to localStorage
+├── lib/
+│   ├── queries.ts                # GraphQL query strings for Hygraph CMS
+│   ├── sanitize.ts               # DOMPurify wrapper — sanitizes CMS HTML output
+│   └── types.ts                  # Shared TypeScript types (Post, Author, etc.)
+└── test/
+    ├── setup.ts                  # Vitest setup — imports @testing-library/jest-dom
+    └── vitest.d.ts               # Type augmentations for custom matchers
+```
+
 ## Development Notes
 
 - Uses `@/*` path alias for `src/` imports
